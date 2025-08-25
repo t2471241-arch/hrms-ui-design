@@ -1,0 +1,133 @@
+Offboarding 1
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offboarding Process</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      padding: 32px 36px 16px 36px;
+      background: #fff;
+      border-radius: 12px;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      flex: 1;
+    }
+    .circle {
+      width: 36px;
+      height: 36px;
+      background: #ece9fc;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #6c63ff;
+      font-weight: 600;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .active-step .circle {
+      background: #6c63ff;
+      color: #fff;
+      box-shadow: 0 0 0 4px #e3dfff;
+    }
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: #ece9fc;
+      z-index: 0;
+      margin-left: 18px;
+      margin-right: -18px;
+    }
+    .active-step:not(:last-child)::after {
+      background: #6c63ff;
+    }
+    .step-label {
+      color: #6c63ff;
+      font-weight: 500;
+    }
+    .inactive-label {
+      color: #bbb;
+      font-weight: 500;
+    }
+    .main-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 40px 32px 32px 32px;
+      box-shadow: 0 0 10px rgba(110,99,255,0.03);
+      max-width: 700px;
+      margin: 24px auto;
+      text-align: center;
+    }
+    .btn-action {
+      min-width: 160px;
+    }
+    @media (max-width: 600px) {
+      .steps {
+        flex-direction: column;
+        gap: 24px;
+        padding: 18px;
+      }
+      .main-card {
+        padding: 24px 8px 16px 8px;
+      }
+    }
+  </style>
+</head>
+<body style="background: #fafafd;">
+  <div class="container mt-5">
+
+    <!-- Progress Steps -->
+    <div class="steps mb-5">
+      <div class="step active-step">
+        <div class="circle"><span>●</span></div>
+        <div class="step-label">Start</div>
+      </div>
+      <div class="step">
+        <div class="circle"><span>●</span></div>
+        <div class="inactive-label">Sign and upload documents</div>
+      </div>
+      <div class="step">
+        <div class="circle"><span>●</span></div>
+        <div class="inactive-label">Complete questionnaire</div>
+      </div>
+      <div class="step">
+        <div class="circle"><span>●</span></div>
+        <div class="inactive-label">Finish</div>
+      </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="main-card">
+      <h5 class="mb-4" style="font-weight:700;">Offboarding Process</h5>
+      <p class="mb-3" style="color:#333;">As part of our offboarding process, we want to ensure that everything proceeds smoothly for you.</p>
+      <p class="mb-5" style="color:#333;">
+        We want to take this opportunity to thank you for your dedication and contributions. We wish you all the best in your future endeavors and hope our paths cross again.
+      </p>
+      <div class="d-flex justify-content-center gap-3 mt-4">
+        <button class="btn btn-light btn-action">Quit and complete later</button>
+        <button class="btn btn-primary btn-action" style="background:#6c63ff;border: none;">Next</button>
+      </div>
+    </div>
+  </div>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

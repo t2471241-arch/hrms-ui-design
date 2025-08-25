@@ -1,0 +1,348 @@
+Calendar code
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Calendar</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .calendar-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .nav-btn:hover {
+            background-color: #5a6268;
+        }
+
+        .today-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .today-btn:hover {
+            background-color: #5a6268;
+        }
+
+        .month-year {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .date-picker-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .date-picker {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .calendar-header-cell {
+            background-color: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 1px solid #dee2e6;
+            border-right: 1px solid #dee2e6;
+        }
+
+        .calendar-header-cell:last-child {
+            border-right: none;
+        }
+
+        .calendar-cell {
+            min-height: 120px;
+            padding: 10px;
+            border-bottom: 1px solid #dee2e6;
+            border-right: 1px solid #dee2e6;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calendar-cell:last-child {
+            border-right: none;
+        }
+
+        .calendar-cell:nth-last-child(-n+7) {
+            border-bottom: none;
+        }
+
+        /* Weekday styling (Monday-Friday) - light green */
+        .weekday {
+            background-color: #f0fff0;
+        }
+
+        /* Weekend styling (Saturday-Sunday) - light pink */
+        .weekend_sunday {
+            background-color: #fff0f5;
+        }
+        .weekend_sat{
+            background-color: #d3d3d3;
+        }
+
+        .other-month {
+            color: #ccc;
+            background-color: #fafafa;
+        }
+
+        .date-number {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .work-hours {
+            font-size: 0.9rem;
+            color: #28a745;
+            margin-top: 5px;
+        }
+
+        .absent {
+            font-size: 0.9rem;
+            color: #dc3545;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .current-date {
+            background-color: #007bff !important;
+            color: white;
+        }
+
+        .current-date .date-number {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="calendar-container">
+        <div class="calendar-header">
+            <div class="d-flex align-items-center">
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="prevBtn">‹</button>
+                    <button class="nav-btn" id="nextBtn">›</button>
+                </div>
+                <button class="today-btn" id="todayBtn">today</button>
+            </div>
+            
+            <div class="month-year" id="monthYear">August 2025</div>
+            
+            <div class="date-picker-container">
+                <input type="date" class="date-picker" id="datePicker">
+            </div>
+        </div>
+
+        <div class="calendar-grid" id="calendar">
+            <!-- Calendar will be generated here -->
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        class EmployeeCalendar {
+            constructor() {
+                this.currentDate = new Date();
+                this.today = new Date();
+                this.workHoursData = this.generateSampleWorkHours();
+                this.absentDays = this.generateSampleAbsences();
+                
+                this.initEventListeners();
+                this.renderCalendar();
+            }
+
+            generateSampleWorkHours() {
+                // Sample work hours data (in real app, this would come from API)
+                const hours = {};
+                const daysInMonth = new Date(2025, 7, 0).getDate(); // August 2025
+                
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const date = new Date(2025, 7, day); // August is month 7 (0-indexed)
+                    const dayOfWeek = date.getDay();
+                    
+                    // Only add work hours for weekdays (Monday-Friday)
+                    if (dayOfWeek >= 1 && dayOfWeek <= 5) {
+                        // Random hours between 7-9 hours
+                        const hours_worked = (7 + Math.random() * 2).toFixed(1);
+                        hours[`2025-08-${String(day).padStart(2, '0')}`] = `${hours_worked}hrs`;
+                    }
+                }
+                
+                return hours;
+            }
+
+            generateSampleAbsences() {
+                // Sample absent days
+                return [
+                    '2025-08-05', // Monday
+                    '2025-08-19', // Tuesday
+                ];
+            }
+
+            initEventListeners() {
+                document.getElementById('prevBtn').addEventListener('click', () => {
+                    this.currentDate.setMonth(this.currentDate.getMonth() - 1);
+                    this.renderCalendar();
+                });
+
+                document.getElementById('nextBtn').addEventListener('click', () => {
+                    this.currentDate.setMonth(this.currentDate.getMonth() + 1);
+                    this.renderCalendar();
+                });
+
+                document.getElementById('todayBtn').addEventListener('click', () => {
+                    this.currentDate = new Date();
+                    this.renderCalendar();
+                });
+
+                document.getElementById('datePicker').addEventListener('change', (e) => {
+                    const selectedDate = new Date(e.target.value);
+                    this.currentDate = selectedDate;
+                    this.renderCalendar();
+                });
+            }
+
+            renderCalendar() {
+                const year = this.currentDate.getFullYear();
+                const month = this.currentDate.getMonth();
+                
+                // Update month/year display
+                const monthNames = [
+                    'January', 'February', 'March', 'April', 'May', 'June',
+                    'July', 'August', 'September', 'October', 'November', 'December'
+                ];
+                document.getElementById('monthYear').textContent = `${monthNames[month]} ${year}`;
+
+                // Update date picker
+                const datePickerValue = `${year}-${String(month + 1).padStart(2, '0')}-01`;
+                document.getElementById('datePicker').value = datePickerValue;
+
+                // Generate calendar grid
+                const calendar = document.getElementById('calendar');
+                calendar.innerHTML = '';
+
+                // Add header row
+                const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                dayHeaders.forEach(day => {
+                    const headerCell = document.createElement('div');
+                    headerCell.className = 'calendar-header-cell';
+                    headerCell.textContent = day;
+                    calendar.appendChild(headerCell);
+                });
+
+                // Get first day of month and number of days
+                const firstDay = new Date(year, month, 1);
+                const lastDay = new Date(year, month + 1, 0);
+                const startDate = new Date(firstDay);
+                startDate.setDate(startDate.getDate() - firstDay.getDay());
+
+                // Generate 6 weeks (42 days)
+                for (let i = 0; i < 42; i++) {
+                    const cellDate = new Date(startDate);
+                    cellDate.setDate(startDate.getDate() + i);
+                    
+                    const cell = this.createCalendarCell(cellDate, month, year);
+                    calendar.appendChild(cell);
+                }
+            }
+
+            createCalendarCell(date, currentMonth, currentYear) {
+                const cell = document.createElement('div');
+                cell.className = 'calendar-cell';
+                
+                const isCurrentMonth = date.getMonth() === currentMonth;
+                const dayOfWeek = date.getDay();
+                const dateString = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+                
+                // Add styling based on day type
+                if (!isCurrentMonth) {
+                    cell.classList.add('other-month');
+                } else if (dayOfWeek === 0 ) { // Weekend
+                    cell.classList.add('weekend_sunday');}
+                    else if(dayOfWeek === 6)cell.classList.add('weekend_sat');
+                 else { // Weekday
+                    cell.classList.add('weekday');
+                }
+
+                // Highlight current date
+                if (date.toDateString() === this.today.toDateString()) {
+                    cell.classList.add('current-date');
+                }
+
+                // Add date number
+                const dateNumber = document.createElement('div');
+                dateNumber.className = 'date-number';
+                dateNumber.textContent = date.getDate();
+                cell.appendChild(dateNumber);
+
+                // Add work hours or absent status for current month only
+                if (isCurrentMonth) {
+                    if (this.absentDays.includes(dateString)) {
+                        const absentDiv = document.createElement('div');
+                        absentDiv.className = 'absent';
+                        absentDiv.textContent = 'Absent';
+                        cell.appendChild(absentDiv);
+                    } else if (this.workHoursData[dateString]) {
+                        const hoursDiv = document.createElement('div');
+                        hoursDiv.className = 'work-hours';
+                        hoursDiv.textContent = this.workHoursData[dateString];
+                        cell.appendChild(hoursDiv);
+                    }
+                }
+
+                return cell;
+            }
+        }
+
+        // Initialize calendar when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new EmployeeCalendar();
+        });
+    </script>
+</body>
+</html>

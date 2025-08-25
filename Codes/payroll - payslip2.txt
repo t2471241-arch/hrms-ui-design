@@ -1,0 +1,201 @@
+payroll - payslip2
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Salary Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card-shadow {
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .form-label {
+            font-weight: 500;
+        }
+        .salary-table th, .salary-table td {
+            vertical-align: middle;
+            font-size: 0.98rem;
+        }
+        .salary-table th {
+            background: #f8f9fa;
+        }
+        .section-title {
+            font-size: 1.08rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: .5rem;
+        }
+        .amount-cell input {
+            width: 80px;
+            text-align: right;
+        }
+        .cost-summary {
+            font-size: 1.08rem;
+            font-weight: 600;
+            background: #f8f9fa;
+        }
+        .remove-btn {
+            color: #dc3545;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            vertical-align: middle;
+        }
+        .info-text {
+            font-size: .98rem;
+            color: #868686;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-4" style="max-width: 900px;">
+        <h4 class="mb-3 mt-2">New Salary Template</h4>
+        <form>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Template Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" value="Freshers - Development">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" rows="1">Freshers belonging to development stream will receive this CTC.</textarea>
+                </div>
+            </div>
+
+            <div class="card mb-4 card-shadow">
+                <div class="card-body py-4">
+                    <div class="row g-3 align-items-center mb-2">
+                        <div class="col-md-5 col-12">
+                            <label class="form-label mb-0">Employee Salary (CTC) <span class="text-danger">*</span></label>
+                        </div>
+                        <div class="col-2 col-md-1">
+                            <span class="fw-bold text-secondary">₹</span>
+                        </div>
+                        <div class="col-5 col-md-5">
+                            <input type="number" class="form-control" value="400000">
+                        </div>
+                        <div class="col-12 col-md-1 text-muted">
+                            per year
+                        </div>
+                    </div>
+
+                    <!-- Salary Components Table -->
+                    <div class="table-responsive">
+                        <table class="table salary-table">
+                            <thead>
+                                <tr>
+                                    <th class="border-top-0">Salary Components</th>
+                                    <th class="border-top-0">Calculation Type</th>
+                                    <th class="border-top-0 text-center">Amount Monthly</th>
+                                    <th class="border-top-0 text-center">Amount Annually</th>
+                                    <th class="border-top-0"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Earnings Section -->
+                                <tr>
+                                    <td colspan="5" class="bg-white section-title">Earnings</td>
+                                </tr>
+                                <tr>
+                                    <td>Basic</td>
+                                    <td>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" value="50" style="max-width:55px;">
+                                            <span class="input-group-text" style="min-width:70px;">% of CTC</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center amount-cell"><input class="form-control" value="16667"></td>
+                                    <td class="text-center">200004</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>Fixed Allowance <span class="text-warning" title="Info">&#9432;</span></td>
+                                    <td>
+                                        <span>Fixed amount</span>
+                                    </td>
+                                    <td class="text-center amount-cell"><input class="form-control" value="4532"></td>
+                                    <td class="text-center">54384</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>House Rent Allowance</td>
+                                    <td>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" value="50" style="max-width:55px;">
+                                            <span class="input-group-text" style="min-width:70px;">% of Basic</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center amount-cell"><input class="form-control" value="8334"></td>
+                                    <td class="text-center">100008</td>
+                                    <td>
+                                        <button type="button" class="remove-btn" title="Remove">&#10006;</button>
+                                    </td>
+                                </tr>
+                                <!-- Reimbursements -->
+                                <tr>
+                                    <td colspan="5" class="bg-white section-title">Reimbursements</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        Medical Reimbursement <br>
+                                        <span class="info-text">Amount : ₹1,250.00</span>
+                                    </td>
+                                    <td>Fixed amount</td>
+                                    <td class="text-center amount-cell"><input class="form-control" value="1000"></td>
+                                    <td class="text-center">12000</td>
+                                    <td>
+                                        <button type="button" class="remove-btn" title="Remove">&#10006;</button>
+                                    </td>
+                                </tr>
+                                <!-- Flexible Benefit Plan -->
+                                <tr>
+                                    <td colspan="5" class="bg-white section-title">Flexible Benefit Plan Components</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        Driver Reimbursement <br>
+                                        <span class="info-text">Max Amount ₹2000</span>
+                                    </td>
+                                    <td>Max Amount ₹2000</td>
+                                    <td class="text-center amount-cell"><input class="form-control" value="1000"></td>
+                                    <td class="text-center">12000</td>
+                                    <td>
+                                        <button type="button" class="remove-btn" title="Remove">&#10006;</button>
+                                    </td>
+                                </tr>
+                                <!-- Deductions -->
+                                <tr>
+                                    <td colspan="5" class="bg-white section-title">Deductions</td>
+                                </tr>
+                                <tr>
+                                    <td>EPF Contribution</td>
+                                    <td>12 % of Basic</td>
+                                    <td class="text-center amount-cell"><input class="form-control" value="1800"></td>
+                                    <td class="text-center">21600</td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Cost Summary -->
+                    <div class="row justify-content-end mt-3">
+                        <div class="col-6 text-end cost-summary">
+                            <span>Cost to Company</span>
+                        </div>
+                        <div class="col-2 text-center cost-summary">
+                            ₹ 33333
+                        </div>
+                        <div class="col-3 text-center cost-summary">
+                            ₹ 399996
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
